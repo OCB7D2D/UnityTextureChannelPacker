@@ -198,6 +198,7 @@ namespace UnityTextureChannelPacker
                         new Exception("Texture width is not a power of two");
                 if ((cfg.src.height & -cfg.src.height) != cfg.src.height) throw
                         new Exception("Texture height is not a power of two");
+                float selected = cfg.factor.r + cfg.factor.g + cfg.factor.b + cfg.factor.a;
                 for (int i = 0; i < dst.Length; i += 1)
                 {
                     float saturation; Color sample = new Color(
@@ -205,7 +206,7 @@ namespace UnityTextureChannelPacker
                         from[i].b * cfg.factor.b, from[i].a * cfg.factor.a);
                     if (cfg.mode == MixMode.Min) saturation = MinOfSelected(from[i], cfg.factor);
                     else if (cfg.mode == MixMode.Max) saturation = Mathf.Max(sample.r, Mathf.Max(sample.g, Mathf.Max(sample.b, sample.a)));
-                    else saturation = (sample.r + sample.g + sample.b + sample.a) / (cfg.factor.r + cfg.factor.g + cfg.factor.b + cfg.factor.a);
+                    else saturation = selected > 0 ? (sample.r + sample.g + sample.b + sample.a) / selected : 0;
                     saturation = Mathf.Max(0, Mathf.Min(1, saturation));
                     if (cfg.invert) saturation = 1 - saturation;
                     if (cfg.srgb) saturation = Mathf.LinearToGammaSpace(saturation);
