@@ -57,6 +57,7 @@ Add the Git URL using the Unity Package Manager, or add it to
 
 ### Unreleased
 
+- Add the Unity modules that are required by the package as dependencies
 - Exclude the editor scripts from player builds, as they can't be used
 
 ### Version 0.2.1

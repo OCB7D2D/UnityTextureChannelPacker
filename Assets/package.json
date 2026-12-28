@@ -3,5 +3,9 @@
     "displayName": "OCB Texture Channel Packer",
     "version": "0.1.2",
     "unity": "2018.3",
-    "description": "Create textures by mixing channels from other textures."
+    "description": "Create textures by mixing channels from other textures.",
+    "dependencies": {
+        "com.unity.modules.imageconversion": "1.0.0",
+        "com.unity.modules.imgui": "1.0.0"
+    }
 }
