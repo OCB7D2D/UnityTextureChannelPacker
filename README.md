@@ -55,6 +55,10 @@ Add the Git URL using the Unity Package Manager, or add it to
 
 ## Changelog
 
+### Unreleased
+
+- Exclude the editor scripts from player builds, as they can't be used
+
 ### Version 0.2.1
 
 - Add option to convert linear values to sRGB
