@@ -1,34 +1,30 @@
 # Unity3D Texture Channel Packer Exporter
 
-This package adds a new asset type to create texture from other
-existing textures by mixing in different channels. It allows to create
-packed Metallic/AO/Smoothness and any other kind of packed textures.
+Unity package to create a texture from the channels of other textures. Use it for packed
+maps like metallic/occlusion/smoothness, and any other combination.
 
-![Create Unity3D Bundle Asset](.images/unity-packer-create.png)
+## Installation
 
-## Use in Unity
-
-Use the following url to add it to unity via package manager:
+Add this Git URL using the Unity Package Manager:
 
 https://github.com/OCB7D2D/UnityTextureChannelPacker.git#upm@master
 
-![Unity Package Manager Add](.images/unity-package-manager-add.png)
+![Add a package by its Git URL](.images/unity-package-manager-add.png)
 
-![Unity Package Manager Added](.images/unity-package-manager.png)
+![The installed package](.images/unity-package-manager.png)
 
-### Use specific version
+### Use a specific version
 
-You may also use a specific version by specifying a release:
+Use a release branch to install a specific version, for example:
 
-https://github.com/OCB7D2D/UnityTextureChannelPacker.git#upm@0.1.3
+https://github.com/OCB7D2D/UnityTextureChannelPacker.git#upm@0.2.1
 
-See https://github.com/OCB7D2D/UnityTextureChannelPacker/branches
+See the [available branches](https://github.com/OCB7D2D/UnityTextureChannelPacker/branches).
 
-### Add as dependency to your unity project
+### Add as a dependency to your Unity project
 
-If you want to add this exporter as a dependency to your project,
-you can either do that by using the package manager, or you could
-also just edit/create `Packages/manifest.json` with the following:
+Add the Git URL using the Unity Package Manager, or add it to
+`Packages/manifest.json`:
 
 ```json
 {
@@ -38,95 +34,44 @@ also just edit/create `Packages/manifest.json` with the following:
 }
 ```
 
-## Create a packed texture
+## Quick start
 
-1. Select **Assets > Create > Texture Channel Packer** and name the new asset like
-   the texture you want to create.
+1. Create an asset via **Assets > Create > Texture Channel Packer**, and name it like the
+   texture you want to create.
 2. Select the size of the packed texture.
-3. Configure the four channels, see below.
-4. Click the buttons that start with **Fix**, if there are any. They make a source
-   texture readable, uncompressed or large enough.
-5. Press **Create Packed Texture**.
-
-This creates a PNG file next to the asset, with the same name. Press the button
-again after each change to the options or to a source texture. Set the import
-options of the PNG as for any other texture. If the alpha channel holds data, set
-**Alpha Source** to **Input Texture Alpha**.
-
-This example packs three grayscale images of a lava texture and a fixed value:
-
-![The three source images and the packed texture](.images/lava-sources.png)
+3. Select a texture and its channels, or a fixed value, for each of the four channels.
+4. Click the buttons that start with **Fix**, if there are any.
+5. Click **Create Packed Texture**.
 
 ![Texture Channel Packer with the lava textures](.images/example-lava.png)
 
-## Options
+## Documentation
 
-### Channels
+- [Create a packed texture](Docs/create-a-packed-texture.md): all steps with an example
+- [Options](Docs/options.md): modes, **Invert Channel** and **Linear to sRGB**
+- [Examples](Docs/examples.md): smoothness from roughness, and textures with a single
+  color
+- [Troubleshooting](Docs/troubleshooting.md): common problems
 
-Each channel of the packed texture has its own source:
+## Changelog
 
-| Mode | Result |
-| --- | --- |
-| Avg | Average of the ticked channels of the source texture. |
-| Max | Highest value of the ticked channels. |
-| Min | Lowest value of the ticked channels. |
-| Fix | The same value from 0 to 255 for all pixels, without a texture. |
+### Version 0.2.1
 
-For a grayscale image, use **Avg** with R, G and B ticked, or tick only one of
-them. To take a single channel out of a packed texture, tick only that channel. A
-channel without a texture is filled with 0.
+- Add option to convert linear values to sRGB
+- Ignore channels that are not selected in **Min** mode
 
-Source textures need sides that are powers of two and the same aspect ratio as the
-packed texture. Larger ones are scaled down.
+### Version 0.2.0
 
-### Invert Channel
+- Switch package version for master to 9999.0.0
 
-Stores the opposite value. Use it to turn roughness into smoothness, or the other
-way around. This example packs a roughness map as smoothness into the alpha
-channel, as the Unity Standard shader expects it:
+### Version 0.1.3
 
-![Texture Channel Packer with an inverted alpha channel](.images/example-invert.png)
+- Add support for other aspect ratios than 1:1
 
-### Linear to sRGB
+### Version 0.1.2
 
-Enable this for channels with data, if the shader reads the packed texture as sRGB.
-The graphics card then converts the values when reading them, and a stored 0.5
-arrives as 0.21. With this option, the packer stores 0.74 instead, which arrives
-as 0.5.
+- Fix changes to the asset not being saved
 
-| Wanted value | Stored without the option | Arrives as | Stored with the option |
-| --- | --- | --- | --- |
-| 0.1 | 0.1 | 0.01 | 0.35 |
-| 0.25 | 0.25 | 0.05 | 0.54 |
-| 0.5 | 0.5 | 0.21 | 0.74 |
-| 0.75 | 0.75 | 0.52 | 0.88 |
-| 1.0 | 1.0 | 1.0 | 1.0 |
+### Version 0.1.1
 
-The conversion is applied last, after **Invert Channel**, and also to fixed values.
-Leave it disabled:
-
-- if the packed texture is imported with **sRGB (Color Texture)** disabled, which
-  is the usual choice for data
-- for sources that contain colors, as they are stored as sRGB already
-- for the alpha channel, unless your shader converts it. The graphics card never
-  converts alpha.
-
-It is meant for cases where you can't choose the format, like the MOER maps
-(Metallic, Occlusion, Emission, Roughness) for block paints in 7 Days to Die with
-[OcbCustomTextures](https://github.com/OCB7D2D/OcbCustomTextures). Enable it for
-all four channels there. The lava on the right is as rough as its source image, and
-its finer cracks glow too:
-
-![Lava paint in the game, without and with the option, by day and at
-night](.images/lava-srgb.jpg)
-
-## Uniform textures
-
-Set all channels to **Fix** to create a texture with a single color. This is a
-MOER map for a dull surface:
-
-![Texture Channel Packer with four fixed values](.images/example-fixed.png)
-
-And this is a flat normal map:
-
-![Texture Channel Packer for a flat normal map](.images/example-normal.png)
+- Initial version
