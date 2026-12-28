@@ -16,6 +16,8 @@ namespace UnityTextureChannelPacker
     {
         public int value;
         public bool invert;
+        // Store linear value as sRGB
+        public bool srgb;
         public Color factor;
         public MixMode mode;
         public Texture2D src;
