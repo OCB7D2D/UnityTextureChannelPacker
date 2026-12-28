@@ -17,7 +17,7 @@ https://github.com/OCB7D2D/UnityTextureChannelPacker.git#upm@master
 
 Use a release branch to install a specific version, for example:
 
-https://github.com/OCB7D2D/UnityTextureChannelPacker.git#upm@0.2.1
+https://github.com/OCB7D2D/UnityTextureChannelPacker.git#upm@0.2.2
 
 See the [available branches](https://github.com/OCB7D2D/UnityTextureChannelPacker/branches).
 
@@ -55,7 +55,7 @@ Add the Git URL using the Unity Package Manager, or add it to
 
 ## Changelog
 
-### Unreleased
+### Version 0.2.2
 
 - Fix average mode if no channel of the source texture is selected
 - Add the Unity modules that are required by the package as dependencies
