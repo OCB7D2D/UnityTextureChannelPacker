@@ -62,6 +62,24 @@ namespace UnityTextureChannelPacker
             script.ChannelAlpha.invert = EditorGUILayout.Toggle(script.ChannelAlpha.invert);
             EditorGUILayout.EndHorizontal();
 
+            EditorGUILayout.BeginHorizontal();
+            GUILayout.Label(new GUIContent("Linear to sRGB", "Enable for data that is read from a " +
+                "texture imported as sRGB. Applied last, also to fixed values and the alpha channel."),
+                GUILayout.Width(EditorGUIUtility.labelWidth - 30));
+            EditorGUILayout.Space(22);
+            GUILayout.Label("R");
+            script.ChannelRed.srgb = EditorGUILayout.Toggle(script.ChannelRed.srgb);
+            EditorGUILayout.Space(8);
+            GUILayout.Label("G");
+            script.ChannelGreen.srgb = EditorGUILayout.Toggle(script.ChannelGreen.srgb);
+            EditorGUILayout.Space(8);
+            GUILayout.Label("B");
+            script.ChannelBlue.srgb = EditorGUILayout.Toggle(script.ChannelBlue.srgb);
+            EditorGUILayout.Space(8);
+            GUILayout.Label("A");
+            script.ChannelAlpha.srgb = EditorGUILayout.Toggle(script.ChannelAlpha.srgb);
+            EditorGUILayout.EndHorizontal();
+
             GUILayout.Space(12);
 
             var output = Path.ChangeExtension(path, ".png");
@@ -163,6 +181,7 @@ namespace UnityTextureChannelPacker
                 float saturation = (float)value / byte.MaxValue;
                 saturation = Mathf.Max(0, Mathf.Min(1, saturation));
                 if (cfg.invert) saturation = 1 - saturation;
+                if (cfg.srgb) saturation = Mathf.LinearToGammaSpace(saturation);
                 for (int i = 0; i < dst.Length; i += 1)
                 {
                     dst[i].r = Mathf.Max(dst[i].r, factor.r * saturation);
@@ -189,6 +208,7 @@ namespace UnityTextureChannelPacker
                     else saturation = (sample.r + sample.g + sample.b + sample.a) / (cfg.factor.r + cfg.factor.g + cfg.factor.b + cfg.factor.a);
                     saturation = Mathf.Max(0, Mathf.Min(1, saturation));
                     if (cfg.invert) saturation = 1 - saturation;
+                    if (cfg.srgb) saturation = Mathf.LinearToGammaSpace(saturation);
                     dst[i].r = Mathf.Max(dst[i].r, factor.r * saturation);
                     dst[i].g = Mathf.Max(dst[i].g, factor.g * saturation);
                     dst[i].b = Mathf.Max(dst[i].b, factor.b * saturation);
