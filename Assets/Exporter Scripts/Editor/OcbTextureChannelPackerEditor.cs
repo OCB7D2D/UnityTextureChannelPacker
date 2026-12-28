@@ -184,7 +184,7 @@ namespace UnityTextureChannelPacker
                     float saturation; Color sample = new Color(
                         from[i].r * cfg.factor.r, from[i].g * cfg.factor.g,
                         from[i].b * cfg.factor.b, from[i].a * cfg.factor.a);
-                    if (cfg.mode == MixMode.Min) saturation = Mathf.Min(sample.r, Mathf.Min(sample.g, Mathf.Min(sample.b, sample.a)));
+                    if (cfg.mode == MixMode.Min) saturation = MinOfSelected(from[i], cfg.factor);
                     else if (cfg.mode == MixMode.Max) saturation = Mathf.Max(sample.r, Mathf.Max(sample.g, Mathf.Max(sample.b, sample.a)));
                     else saturation = (sample.r + sample.g + sample.b + sample.a) / (cfg.factor.r + cfg.factor.g + cfg.factor.b + cfg.factor.a);
                     saturation = Mathf.Max(0, Mathf.Min(1, saturation));
@@ -195,6 +195,15 @@ namespace UnityTextureChannelPacker
                     dst[i].a = Mathf.Max(dst[i].a, factor.a * saturation);
                 }
             }
+        }
+
+        // Get the lowest value, ignoring channels that are not selected
+        private static float MinOfSelected(Color color, Color factor)
+        {
+            float min = float.MaxValue;
+            for (int i = 0; i < 4; i += 1)
+                if (factor[i] > 0) min = Mathf.Min(min, color[i] * factor[i]);
+            return min == float.MaxValue ? 0 : min;
         }
 
         private int MipMapOffset(int src, int size)
